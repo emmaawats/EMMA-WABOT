@@ -1,7 +1,31 @@
 import { emma } from '../lib/handler.js';
-import { checkUpdate, formatUpdate, applyUpdate, restartBot } from '../lib/bot.js';
+import { checkUpdate, applyUpdate, restartBot } from '../lib/bot.js';
 
 let isUpdating = false;
+
+const formatUpdateMsg = (info) => {
+  const commits = Array.isArray(info?.commits) ? info.commits : [];
+  const count = info?.total ?? commits.length;
+  const lines = [
+    '*🥂 EMMA - Update Available*',
+    '',
+    `*CHANGES (${count})*:`
+  ];
+
+  commits.forEach((c, i) => {
+    const title = c.subject || 'Update';
+    const author = c.author || 'unknown';
+    const time = c.relTime || 'just now';
+    lines.push(`${i + 1}) ${title} - (${author}, ${time})`);
+  });
+
+  if (!info?.diverged && count > commits.length) {
+    lines.push(`_...and ${count - commits.length} more_`);
+  }
+
+  lines.push('', '', 'Run *.update start* to update bot');
+  return lines.join('\n');
+};
 
 const setText = async (m, sent, text) => {
   if (sent?.key) {
@@ -37,7 +61,7 @@ emma(
         const info = await checkUpdate();
         const out = info.upToDate
           ? `Already up to date.\nBranch: \`${info.branch}\` (\`${info.localShort}\`)`
-          : formatUpdate(info);
+          : formatUpdateMsg(info);
         return await setText(m, sent, out);
       } catch (err) {
         return await setText(m, sent, `Update check failed:\n${err.message}`);
@@ -63,4 +87,3 @@ emma(
     }
   }
 );
-
