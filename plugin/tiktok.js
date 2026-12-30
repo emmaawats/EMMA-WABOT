@@ -1,4 +1,4 @@
-export default {
+export default { 
   cmd: 'tiktok',
   category: 'downloader',
   run: async ({ m }) => {
