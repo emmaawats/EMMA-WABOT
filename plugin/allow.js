@@ -1,4 +1,4 @@
-import { emma } from '../lib/handler.js';
+import  { emma } from '../lib/handler.js';
 import {
   getAllowed,
   resolvePlugins,
