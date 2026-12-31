@@ -1,4 +1,3 @@
-cat > ~/emma/plugin/menu.js << 'EOF'
 import { emma } from '../lib/handler.js';
 import { toBold } from '../lib/font.js';
 import { getRam, getUserTarget, groupCommands } from '../lib/bot.js';
@@ -58,5 +57,3 @@ emma(
     });
   }
 );
-EOF
-node --check ~/emma/plugin/menu.js
