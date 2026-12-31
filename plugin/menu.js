@@ -37,7 +37,7 @@ emma(
     await sendImageCard(sock, m.jid, {
       image: MENU_IMAGE,
       body: text,
-      footer: '© 𝐄𝐌𝐌𝐀 𝐁𝐎𝐓',
+      footer: '© 𝐄𝐌𝐌𝐀 🥂',
       mentions: user.jid ? [user.jid] : [],
       quoted: m.msg
     });
