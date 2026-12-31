@@ -1,6 +1,7 @@
 import { emma } from '../lib/handler.js';
 import { toBold } from '../lib/font.js';
 import { getRam, getUserTarget, groupCommands, sendImageCard } from '../lib/bot.js';
+import { reactSticker } from '../lib/sticker.js';
 
 const MENU_IMAGE = 'https://lokixer.onrender.com/file/kpyamhotaveyz.jpg';
 
@@ -39,5 +40,9 @@ emma(
       mentions: user.jid ? [user.jid] : [],
       quoted: m.msg
     });
+
+    try {
+      await reactSticker(sock, { jid: m.jid, msg: { key: m.msg.key } }, MENU_IMAGE);
+    } catch {}
   }
 );
