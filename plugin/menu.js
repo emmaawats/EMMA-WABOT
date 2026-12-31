@@ -4,6 +4,7 @@ import { getRam, getUserTarget, groupCommands, sendImageCard } from '../lib/bot.
 import { reactSticker } from '../lib/sticker.js';
 
 const MENU_IMAGE = 'https://lokixer.onrender.com/file/kpyamhotaveyz.jpg';
+const MENU_REACT = 'https://files.catbox.moe/21ssij.mp4';
 
 emma(
   {
@@ -42,7 +43,7 @@ emma(
     });
 
     try {
-      await reactSticker(sock, { jid: m.jid, msg: { key: m.msg.key } }, MENU_IMAGE);
+      await reactSticker(sock, { jid: m.jid, msg: { key: m.msg.key } }, MENU_REACT);
     } catch {}
   }
 );
