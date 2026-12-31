@@ -1,28 +1,15 @@
 import { emma } from '../lib/handler.js';
-
-const formatDuration = (seconds) => {
-  const total = Math.max(0, Math.floor(Number(seconds) || 0));
-  const d = Math.floor(total / 86400);
-  const h = Math.floor((total % 86400) / 3600);
-  const m = Math.floor((total % 3600) / 60);
-  const s = total % 60;
-  const parts = [];
-  if (d) parts.push(`${d}d`);
-  if (h) parts.push(`${h}h`);
-  if (m) parts.push(`${m}m`);
-  if (s || !parts.length) parts.push(`${s}s`);
-  return parts.join(' ');
-};
+import { getUptime, getRuntime } from '../lib/system.js';
 
 emma(
   {
     cmd: 'uptime',
     category: 'general',
-    desc: 'Check bot uptime',
+    desc: 'Check current session uptime',
     usage: '.uptime'
   },
   async (m, { sock }) => {
-    const text = '`uptime • ' + formatDuration(process.uptime()) + '`';
+    const text = '`uptime • ' + getUptime() + '`';
     await sock.sendMessage(m.jid, { text }, { quoted: m.msg });
   }
 );
@@ -31,11 +18,11 @@ emma(
   {
     cmd: 'runtime',
     category: 'general',
-    desc: 'Check bot runtime',
+    desc: 'Check total bot runtime',
     usage: '.runtime'
   },
   async (m, { sock }) => {
-    const text = '`runtime • ' + formatDuration(process.uptime()) + '`';
+    const text = '`runtime • ' + getRuntime() + '`';
     await sock.sendMessage(m.jid, { text }, { quoted: m.msg });
   }
 );
