@@ -1,3 +1,4 @@
+cat > ~/emma/plugin/menu.js << 'EOF'
 import { emma } from '../lib/handler.js';
 import { toBold } from '../lib/font.js';
 import { getRam, getUserTarget, groupCommands } from '../lib/bot.js';
@@ -46,7 +47,10 @@ emma(
       buttons: [
         {
           type: 'url',
+          text: '🥂 UPDATES',
           displayText: '🥂 UPDATES',
+          display_text: '🥂 UPDATES',
+          label: '🥂 UPDATES',
           url: CHANNEL_URL,
           merchantUrl: CHANNEL_URL
         }
@@ -54,3 +58,5 @@ emma(
     });
   }
 );
+EOF
+node --check ~/emma/plugin/menu.js
