@@ -2,10 +2,8 @@ import { emma } from '../lib/handler.js';
 import { toBold } from '../lib/font.js';
 import { getRam, getUserTarget, groupCommands } from '../lib/bot.js';
 import { sendButton } from '../lib/button.js';
-import { reactSticker } from '../lib/sticker.js';
 
 const MENU_IMAGE = 'https://lokixer.onrender.com/file/kpyamhotaveyz.jpg';
-const MENU_REACT = 'https://files.catbox.moe/21ssij.mp4';
 const CHANNEL_URL = 'https://whatsapp.com/channel/0029VbEo2NpG8l59x6rCHq01';
 
 emma(
@@ -37,9 +35,7 @@ emma(
       }
     }
 
-    text += '│\n';
-    text += `│  ◦ ${toBold('Channel')}: ${CHANNEL_URL}\n`;
-    text += '╰──────────────────╯';
+    text += '│\n╰──────────────────╯';
 
     await sendButton(sock, m.jid, {
       image: MENU_IMAGE,
@@ -50,15 +46,11 @@ emma(
       buttons: [
         {
           type: 'url',
-          displayText: 'Emma 📎',
+          displayText: '🥂 UPDATES',
           url: CHANNEL_URL,
           merchantUrl: CHANNEL_URL
         }
       ]
     });
-
-    try {
-      await reactSticker(sock, { jid: m.jid, msg: { key: m.msg.key } }, MENU_REACT);
-    } catch {}
   }
 );
