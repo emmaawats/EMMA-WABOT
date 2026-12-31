@@ -19,7 +19,6 @@ emma(
       if (!res) {
         return m.reply('Pass an image, video, GIF, or WebP URL, or reply to media with .sr');
       }
-      await m.reply(`Sticker reaction sent (${res.mode}).`);
     } catch (err) {
       await m.reply(`Error: ${err?.message || err}`);
     }
